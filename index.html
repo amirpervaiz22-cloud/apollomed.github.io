@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apollo Medical Billing | Professional RCM Solutions</title>
+    <meta name="description" content="Apollo Medical Billing provides expert RCM and medical coding services across the USA.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Link to your CSS file -->
+    <link rel="stylesheet" href="styles.css">
+    <script type="text/javascript" src="./script.js"></script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container nav-container">
+            <div class="logo" onclick="navigateTo('home')">
+                <img src="logo%20apollo.jpg" alt="Apollo Medical Billing" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                
+                <div class="logo-fallback" style="display:none;">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                    </div>
+                    <div class="logo-text">
+                        <span class="brand">APOLLO</span>
+                        <span class="sub-brand">MEDICAL</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="nav-links">
+                <a href="javascript:void(0)" onclick="navigateTo('home')" class="nav-link active" data-page="home">Home</a>
+                <a href="javascript:void(0)" onclick="navigateTo('services')" class="nav-link" data-page="services">Services</a>
+                <a href="javascript:void(0)" onclick="navigateTo('specialties')" class="nav-link" data-page="specialties">Specialties</a>
+                <a href="javascript:void(0)" onclick="navigateTo('about')" class="nav-link" data-page="about">About Us</a>
+                <button class="btn btn-primary" onclick="navigateTo('contact')">Free Consultation</button>
+            </div>
+
+            <button class="mobile-toggle" id="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="mobile-menu hidden">
+        <div class="mobile-links">
+            <a href="javascript:void(0)" onclick="navigateTo('home')">Home</a>
+            <a href="javascript:void(0)" onclick="navigateTo('services')">Services</a>
+            <a href="javascript:void(0)" onclick="navigateTo('specialties')">Specialties</a>
+            <a href="javascript:void(0)" onclick="navigateTo('about')">About Us</a>
+            <button class="btn btn-primary w-full" onclick="navigateTo('contact')">Free Consultation</button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content">
+        
+        <!-- HOME PAGE -->
+        <section id="page-home" class="page active">
+            <div class="hero">
+                <div class="container hero-container">
+                    <div class="hero-content">
+                        <div class="badge">HIPAA COMPLIANT & CERTIFIED RCM</div>
+                        <h1 class="heading-xl">End-to-End Billing That <span class="text-blue">Captures Every Dollar</span></h1>
+                        <p class="para-lg">We eliminate technical debt in your revenue cycle so you can focus exclusively on patient outcomes. No more denials, just cash flow.</p>
+                        <div class="hero-actions">
+                            <button class="btn btn-primary" onclick="navigateTo('contact')">Schedule Free Consultation</button>
+                            <button class="btn btn-secondary" onclick="navigateTo('services')">Explore Solutions</button>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="hero-image-card shadow-xl">
+                            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=1000" alt="Medical Billing Dashboard">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES PAGE -->
+        <section id="page-services" class="page">
+            <div class="hero bg-white">
+                <div class="container text-center">
+                    <h2 class="heading-xl">Our Specialized Services</h2>
+                    <p class="para-lg">Comprehensive revenue cycle management tailored for US healthcare providers.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPECIALTIES PAGE -->
+        <section id="page-specialties" class="page">
+            <div class="hero bg-slate">
+                <div class="container text-center">
+                    <h2 class="heading-xl">Specialty Expertise</h2>
+                    <p class="para-lg">Custom coding rulesets for Cardiology, Orthopedics, Neurology, and more.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT PAGE -->
+        <section id="page-about" class="page">
+            <div class="hero">
+                <div class="container text-center">
+                    <h2 class="heading-xl">About Apollo Medical</h2>
+                    <p class="para-lg">A human-centric approach to medical billing and practice growth.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT PAGE -->
+        <section id="page-contact" class="page">
+            <div class="hero bg-slate">
+                <div class="container">
+                    <div class="hero-container">
+                        <div>
+                            <h2 class="heading-xl">Start Your Audit</h2>
+                            <p class="para-lg">Sarah and her team are ready to review your practice audit and identify growth opportunities.</p>
+                        </div>
+                        <div class="form-card bg-white p-8 rounded-3xl shadow-2xl">
+                            <form onsubmit="handleContact(event)">
+                                <div style="margin-bottom: 1.5rem;">
+                                    <label style="display: block; font-weight: 800; font-size: 0.75rem; text-transform: uppercase; margin-bottom: 0.5rem;">Full Name</label>
+                                    <input type="text" class="w-full" style="padding: 1rem; border: 1px solid #ddd; border-radius: 8px;" required>
+                                </div>
+                                <div style="margin-bottom: 1.5rem;">
+                                    <label style="display: block; font-weight: 800; font-size: 0.75rem; text-transform: uppercase; margin-bottom: 0.5rem;">Email Address</label>
+                                    <input type="email" class="w-full" style="padding: 1rem; border: 1px solid #ddd; border-radius: 8px;" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-full">Request Free Audit</button>
+                            </form>
+                            <div id="success-msg" class="hidden text-center mt-4">
+                                <p class="text-blue font-bold">✓ Audit Request Sent Successfully!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Floating Assistant -->
+    <div id="floating-consultant" class="assistant-container">
+        <div id="consultant-panel" class="assistant-panel hidden shadow-2xl">
+            <div class="panel-header">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=100" alt="Sarah">
+                <div>
+                    <strong>Sarah Johnson</strong>
+                    <span class="status-online">Online Now</span>
+                </div>
+                <button class="close-panel" onclick="toggleAssistant(false)">&times;</button>
+            </div>
+            <div class="panel-body">
+                <p>"Hi! I'm Sarah. I personally review every new practice audit. Click below to start yours."</p>
+                <button class="btn btn-primary w-full" onclick="navigateTo('contact')">Book My Free Audit</button>
+            </div>
+        </div>
+        <button class="assistant-trigger shadow-xl" onclick="toggleAssistant()">
+            <div class="trigger-avatar">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=100" alt="Sarah">
+                <div class="online-dot"></div>
+            </div>
+            <div class="trigger-text">
+                <span class="trigger-label">Assigned Guide</span>
+                <span class="trigger-name">Chat with Sarah</span>
+            </div>
+        </button>
+    </div>
+
+    <!-- Link to your JS file -->
+    <script src="script.js"></script>
+</body>
+</html>
